@@ -393,3 +393,94 @@
   .ach-featured { flex-direction: column; padding: 20px; }
   .ach-featured-badge { flex-direction: row; min-width: unset; }
 }
+
+/* ── Carousel left, intro right ───────────────────────────── */
+.ach-split {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.ach-split .ach-carousel-wrap { margin: 0; }
+.ach-intro { max-width: 460px; }
+.ach-intro-eyebrow {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+.ach-intro-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #fff;
+  margin: 10px 0 14px;
+}
+.ach-intro-text {
+  font-size: .95rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.6);
+  margin: 0 0 24px;
+}
+.ach-intro-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 20px;
+}
+.ach-intro-list li { display: flex; gap: 16px; }
+.ach-intro-year {
+  font-size: .8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.45);
+  min-width: 40px;
+  padding-top: 2px;
+}
+.ach-intro-list strong { color: #fff; font-size: .95rem; }
+.ach-intro-list p {
+  margin: 4px 0 0;
+  font-size: .85rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.55);
+}
+@media (max-width: 1000px) {
+  .ach-split { grid-template-columns: 1fr; justify-items: center; gap: 36px; }
+  .ach-intro { max-width: 560px; }
+}
+@media (max-width: 620px) {
+  .ach-split .ach-carousel-wrap { width: 100%; }
+}
+
+.ach-intro { animation: achIntroIn .35s ease; }
+@keyframes achIntroIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ach-intro-meta {
+  font-size: .85rem;
+  color: rgba(255,255,255,0.5);
+  margin: -6px 0 18px;
+  line-height: 1.5;
+}
+.ach-intro-text { margin-bottom: 14px; }
+.ach-intro-facts {
+  list-style: none;
+  padding: 18px 0 0;
+  margin: 10px 0 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ach-intro-facts li { display: flex; gap: 16px; font-size: .88rem; }
+.ach-intro-facts span {
+  min-width: 90px;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .72rem;
+  padding-top: 2px;
+}
+.ach-intro-facts strong { color: #fff; font-weight: 600; }

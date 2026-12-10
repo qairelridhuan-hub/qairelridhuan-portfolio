@@ -1,179 +1,213 @@
-/* ── Timeline wrapper ────────────────────────────────────── */
+/* ── Timeline ─────────────────────────────────────────────── */
 .exp-timeline {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
-/* Vertical line */
-.exp-line {
+.exp-item {
+  display: grid;
+  grid-template-columns: 180px 40px 1fr;
+  position: relative;
+  padding-bottom: 40px;
+}
+.exp-item:last-child { padding-bottom: 0; }
+
+/* ── Left meta column ─────────────────────────────────────── */
+.exp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 4px;
+  padding-top: 26px;
+  padding-right: 8px;
+}
+.exp-period {
+  font-size: .9rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .01em;
+}
+.exp-duration,
+.exp-mode {
+  font-size: .75rem;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.exp-location {
+  font-size: .8rem;
+  color: rgba(255,255,255,0.6);
+}
+.exp-location i { font-size: .7rem; margin-right: 4px; opacity: .6; }
+
+/* ── Node + rail ──────────────────────────────────────────── */
+.exp-node {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.exp-node::before {
+  content: '';
   position: absolute;
-  left: 28px;
-  top: 0; bottom: 0;
-  width: 2px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 1px;
+  top: 0; bottom: -40px;
+  width: 1px;
+  background: rgba(255,255,255,0.12);
 }
-
-/* ── Row: year col + card ────────────────────────────────── */
-.exp-row {
-  display: flex;
-  gap: 40px;
-  align-items: flex-start;
+.exp-item:last-child .exp-node::before { bottom: 0; }
+.exp-node-dot {
   position: relative;
-}
-
-/* ── Year column ─────────────────────────────────────────── */
-.exp-year-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  width: 58px;
-  padding-top: 4px;
-}
-
-.exp-year-dot {
-  width: 36px;
-  height: 36px;
+  margin-top: 30px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: #0a0a0a;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+.exp-node-dot.is-current {
+  background: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 0 5px rgba(255,255,255,0.08);
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.exp-card {
+  background: #141414;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+  transition: border-color .25s;
+  opacity: 0;
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+.exp-card:hover { border-color: rgba(255,255,255,0.2); }
+
+.exp-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.exp-logo {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #fff;
   display: grid;
   place-items: center;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.8rem;
-  backdrop-filter: blur(6px);
   overflow: hidden;
-}
-
-.exp-dot-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.exp-year-label {
-  font-size: 1.15rem;
+  color: #0a0a0a;
   font-weight: 800;
-  color: var(--white);
-  letter-spacing: 0.02em;
+  font-size: 1.2rem;
 }
+.exp-logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+.exp-logo i { font-size: 1.1rem; }
 
-/* ── Card ────────────────────────────────────────────────── */
-.exp-card {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 28px;
-  backdrop-filter: blur(12px);
-  /* scroll-reveal driven by JS */
-  opacity: 0;
-  transform: scale(1.04);
-  will-change: transform, opacity;
-  transform-origin: center top;
-}
-
-.exp-card:hover {
-  border-color: rgba(108, 99, 255, 0.4);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-/* ── Card header ─────────────────────────────────────────── */
-.exp-tag {
-  display: inline-block;
-  background: rgba(245, 158, 11, 0.12);
-  color: var(--accent);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  padding: 2px 10px;
-  border-radius: 20px;
-  font-size: .72rem;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.exp-card h3 {
-  font-size: 1.25rem;
+.exp-head-text h3 {
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--white);
-  margin-bottom: 4px;
+  color: #fff;
+  line-height: 1.3;
+  margin: 0 0 4px;
 }
-
-.exp-card h4 {
-  font-size: .875rem;
-  color: var(--primary);
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.exp-date {
-  font-size: .8rem;
-  color: var(--muted);
+.exp-company {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-bottom: 12px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  margin: 0;
 }
-.exp-date i { color: var(--primary); }
-
-.exp-desc {
-  font-size: .9rem;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-bottom: 20px;
+.exp-sep { color: rgba(255,255,255,0.3); }
+.exp-type { font-weight: 400; color: rgba(255,255,255,0.5); }
+.exp-badge {
+  margin-left: 4px;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
 }
 
-/* ── Image pair ──────────────────────────────────────────── */
-.exp-images {
+.exp-summary {
+  font-size: .92rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+
+.exp-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
   display: flex;
-  justify-content: center;
-  gap: 12px;
+  flex-direction: column;
+  gap: 8px;
 }
-
-.exp-img-wrap {
+.exp-points li {
   position: relative;
-  width: 100%;
-  max-width: 480px;
-  height: 160px;
-  border-radius: 12px;
-  overflow: hidden;
-  background: rgba(108, 99, 255, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding-left: 18px;
+  font-size: .875rem;
+  color: rgba(255,255,255,0.58);
+  line-height: 1.6;
 }
-
-.exp-img-fallback {
+.exp-points li::before {
+  content: '';
   position: absolute;
-  inset: 0;
+  left: 2px;
+  top: .65em;
+  width: 6px;
+  height: 1px;
+  background: rgba(255,255,255,0.5);
+}
+
+.exp-skills {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.2);
-  font-size: 2rem;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.exp-skills span {
+  font-size: .72rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
 }
 
-.exp-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  border-radius: 12px;
-  transition: transform 0.4s ease;
-}
-.exp-img.hidden { display: none; }
-.exp-img-wrap:hover .exp-img { transform: scale(1.04); }
-
-/* ── Responsive ──────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .exp-row { flex-direction: column; gap: 16px; }
-  .exp-year-col { flex-direction: row; width: auto; }
-  .exp-line { left: 16px; }
-  .exp-images { grid-template-columns: 1fr; }
+/* ── Mobile ───────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .exp-item {
+    grid-template-columns: 24px 1fr;
+    grid-template-areas:
+      "node meta"
+      "node card";
+  }
+  .exp-node { grid-area: node; }
+  .exp-meta {
+    grid-area: meta;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    text-align: left;
+    gap: 4px 10px;
+    padding: 0 0 10px 8px;
+  }
+  .exp-card { grid-area: card; padding: 20px; margin-left: 8px; }
+  .exp-node-dot { margin-top: 4px; }
+  .exp-head-text h3 { font-size: 1.02rem; }
 }

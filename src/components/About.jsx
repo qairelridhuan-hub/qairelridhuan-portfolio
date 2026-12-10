@@ -29,22 +29,33 @@ export default function About() {
             <p className="about-tagline">Blending logic, code, and real-world problem solving.</p>
 
             <p className="about-bio">
-              I'm a <strong>Software Engineering undergraduate at UTHM</strong> with hands-on experience building cross-platform mobile apps, managing IT infrastructure, and developing real-time systems. I enjoy turning complex problems into clean, practical solutions.
+              I'm a <strong>Software Engineer Intern at Mechanikos Sdn. Bhd.</strong> and a final-year Software Engineering student at UTHM, shipping production code for <strong>two nationwide government platforms</strong> used by educators, parents, and administrators across Malaysia.
             </p>
             <p className="about-bio">
-              Currently building <strong>Spendly</strong> — a shift & earnings management app — as my Final Year Project using Expo, React Native, and Firebase. I also bring IT support experience from my internship at <strong>Versigent</strong>, covering hardware diagnostics, RAM optimization, motherboard troubleshooting, and storage upgrades.
+              On <strong>KEMAS e-Hadir</strong>, the national early-childhood education system under KKDW, I own MyClass module features end to end in <strong>Laravel 10, PostgreSQL, and Vue 3 with TypeScript</strong>: geofenced GPS attendance, a leave-approval state machine, substitute-teacher assignment, and student health declarations, all secured with <strong>role-based access control at four layers</strong> and verified through PHPUnit and Playwright UAT.
+            </p>
+            <p className="about-bio">
+              On <strong>DELIMa 3.0</strong>, the Ministry of Education's national digital learning platform, I engineered UI components, authored the SRS, ran UAT cycles, supported the official launch, and trained school administrators across Labuan, Kota Kinabalu, Sandakan, and Tawau.
+            </p>
+            <p className="about-bio">
+              Beyond industry work, I won <strong>1st Place at the AWS Academy VIBE 2026 Hackathon</strong> with a multi-tenant RAG assistant on Amazon Bedrock, and architected <strong>Spendly</strong>, a real-time workforce platform validated by 207 UAT test cases at a 100% pass rate.
             </p>
 
             <div className="about-stats">
-              <Stat target={22} suffix="+" label="Technologies" />
-              <Stat target={4}  suffix=""  label="Projects" />
-              <Stat target={1}  suffix=""  label="Internship" />
-              <Stat target={3}  suffix="+" label="Years Learning" />
+              <Stat target={30} suffix="+" label="Technologies" />
+              <Stat target={8}  suffix=""  label="Projects" />
+              <Stat target={2}  suffix=""  label="Internships" />
+              <Stat target={5}  suffix="+" label="Years Learning" />
             </div>
 
-            <a href="/Qairel_Qayyum.pdf" download className="about-cv-btn" target="_blank" rel="noreferrer">
-              Download CV <i className="fas fa-download"></i>
-            </a>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <a href="/Qairel_Qayyum_CV.pdf" download className="about-cv-btn" target="_blank" rel="noreferrer">
+                Download CV <i className="fas fa-download"></i>
+              </a>
+              <a href="/Qairel_Qayyum_Resume.pdf" download className="about-cv-btn" target="_blank" rel="noreferrer">
+                Download Resume <i className="fas fa-download"></i>
+              </a>
+            </div>
           </div>
 
         </div>

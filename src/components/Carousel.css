@@ -122,3 +122,26 @@
 .carousel-indicator.inactive {
   background-color: var(--border);
 }
+
+/* ── Slide controls ───────────────────────────────────────── */
+.carousel-track { cursor: grab; }
+.carousel-track:active { cursor: grabbing; }
+.carousel-track img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+.carousel-container:focus { outline: none; }
+.carousel-container:focus-visible { outline: 1px solid rgba(255,255,255,0.3); }
+.carousel-indicators-container { gap: 16px; align-items: center; }
+.carousel-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.8);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: .75rem;
+  transition: background .2s, border-color .2s;
+}
+.carousel-arrow:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.35); }
+.carousel-arrow:focus { outline: none; }

@@ -78,7 +78,7 @@ function AchievementContent({ accent, place, event, date, organizer, project, hi
   )
 }
 
-function CertsCarousel() {
+function CertsCarousel({ onChange }) {
   const [lightbox, setLightbox] = useState(null)
 
   const certsData = [
@@ -151,6 +151,7 @@ function CertsCarousel() {
           pauseOnHover={true}
           loop={true}
           round={false}
+          onChange={onChange}
         />
       </div>
 
@@ -201,13 +202,60 @@ function FeaturedCard({ item }) {
   )
 }
 
+const details = [
+  {
+    title: '1st Place, VIBE 2026 Hackathon',
+    meta: 'Amazon / AWS Academy × UTHM · April 2026',
+    paragraphs: [
+      'Our team won the Visionary Innovation in Bedrock Exploration (VIBE) 2026 Hackathon/Ideathon, organised by Amazon through AWS Academy, with CampusSync: a smart campus AI assistant.',
+      'I engineered a Retrieval-Augmented Generation pipeline on Amazon Bedrock that grounds every answer in verified course material, and architected it as a multi-tenant AWS platform so any university can onboard without rebuilding the system.',
+    ],
+    facts: [
+      ['Result', '1st Place'],
+      ['Project', 'CampusSync'],
+      ['Core tech', 'Amazon Bedrock, RAG, Knowledge Bases'],
+    ],
+  },
+  {
+    title: 'Gold Medal, Malaysia Grand Invention Expo 2023',
+    meta: 'DIGIT360 (UiTM), Nusantara Training & Research, RR Texnology & Academica Press · 2023',
+    paragraphs: [
+      'Lifeguardian is a wearable IoT prototype that monitors heart rate in real time to support elderly care, awarded a Gold Medal (Stage 3, Tertiary) at an international innovation exhibition.',
+      'I programmed the Arduino firmware that reads the pulse sensor, computes BPM, and drives threshold-based LED alerts for normal, elevated, and abnormal readings, then calibrated accuracy through Serial Monitor testing.',
+    ],
+    facts: [
+      ['Result', 'Gold Medal'],
+      ['Project', 'Lifeguardian'],
+      ['Core tech', 'Arduino, pulse sensor, IoT'],
+    ],
+  },
+]
+
 export default function Achievements() {
+  const [active, setActive] = useState(0)
+  const d = details[active] ?? details[0]
   return (
     <section id="achievements" className="aurora-section">
       <div className="container">
         <h2 className="section-title">Achievements</h2>
 
-        <CertsCarousel />
+        <div className="ach-split">
+          <CertsCarousel onChange={setActive} />
+
+          <div className="ach-intro" key={active}>
+            <span className="ach-intro-eyebrow">
+              Achievement {String(active + 1).padStart(2, '0')} / {String(details.length).padStart(2, '0')}
+            </span>
+            <h3 className="ach-intro-title">{d.title}</h3>
+            <p className="ach-intro-meta">{d.meta}</p>
+            {d.paragraphs.map((t, i) => <p key={i} className="ach-intro-text">{t}</p>)}
+            <ul className="ach-intro-facts">
+              {d.facts.map(([k, v]) => (
+                <li key={k}><span>{k}</span><strong>{v}</strong></li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
       </div>
     </section>

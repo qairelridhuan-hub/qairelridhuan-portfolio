@@ -3,45 +3,25 @@ import './Education.css'
 const items = [
   {
     current: true,
-    dotLogo: '/images/logo-uthm.jpg',
-    title: 'Degree in Computer Science (Software Engineering)',
-    school: 'University Tun Hussein Onn Malaysia (UTHM)',
+    logo: '/images/logo-uthm.jpg',
+    title: 'Bachelor of Computer Science (Software Engineering) with Honours',
+    school: 'Universiti Tun Hussein Onn Malaysia (UTHM)',
     period: '2024 – Present',
+    status: 'Final year',
     points: [
-      'Specialising in Software Engineering with focus on mobile and web development',
-      'Final Year Project: Spendly – Financial & Work Management App',
+      'Specialising in software engineering for web and mobile platforms.',
+      'Final Year Project: Spendly, a real-time workforce platform validated by 207 UAT test cases at a 100% pass rate.',
     ],
   },
   {
-    dotLogo: '/images/logo-uthm.jpg',
+    logo: '/images/logo-uthm.jpg',
     title: 'Diploma in Information Technology',
-    school: 'University Tun Hussein Onn Malaysia (UTHM)',
+    school: 'Universiti Tun Hussein Onn Malaysia (UTHM)',
     period: '2021 – 2024',
+    status: 'GPA above 3.5',
     points: [
-      'Achieved 4.0 GPA in first semester; 3.7 in second semester',
-      'Maintained above 3.5 GPA every semester',
-      'Member of Persatuan Pelajar Diploma (PPD)',
-    ],
-  },
-  {
-    dotLogo: '/images/SMK-Panji-Alam-Trg-Logo-300x300.jpg',
-    title: 'SMK Panji Alam',
-    period: '2019 – 2021',
-    points: [
-      'Achieved 7As in SPM (2021)',
-      'School Prefect & Cooperative Prefect',
-      'Leader in Computer Club',
-      'Vice Section Leader — Malaysian Red Crescent',
-    ],
-  },
-  {
-    dotLogo: '/images/220x260_smaszal_logo.jpg',
-    title: 'SMA Sultan Zainal Abidin Ladang',
-    period: '2016 – 2018',
-    points: [
-      'Achieved 6As in PT3 (2018)',
-      'Completed lower secondary education with a strong academic foundation',
-      'Active participation in school co-curricular activities',
+      'Maintained a GPA above 3.5 every semester, including a 4.0 in the first semester.',
+      'Member of Persatuan Pelajar Diploma (PPD).',
     ],
   },
 ]
@@ -51,28 +31,28 @@ export default function Education() {
     <section id="education">
       <div className="container">
         <h2 className="section-title">Education</h2>
-        <div className="edu-stack">
+        <div className="edu-list">
           {items.map((item, i) => (
-            <div
-              key={i}
-              className={`edu-card ${item.current ? 'edu-card--current' : ''}`}
-              style={{ top: `${80 + i * 32}px` }}
-            >
-              <div className="edu-card-top">
-                <div className="edu-logo-wrap">
-                  <img src={item.dotLogo} alt="logo" className="edu-logo" onError={e => e.currentTarget.style.display = 'none'} />
-                </div>
-                <div className="edu-meta">
-                  <h3 className="edu-title">{item.title}</h3>
-                  {item.school && <p className="edu-school">{item.school}</p>}
-                  <p className="edu-period"><i className="fas fa-calendar"></i> {item.period}</p>
-                </div>
-                {item.current && <span className="edu-badge">Current</span>}
+            <article key={i} className="edu-row">
+              <div className="edu-logo">
+                <img src={item.logo} alt="" onError={e => { e.currentTarget.style.display = 'none' }} />
               </div>
-              <ul className="edu-points">
-                {item.points.map((p, j) => <li key={j}>{p}</li>)}
-              </ul>
-            </div>
+              <div className="edu-body">
+                <div className="edu-head">
+                  <div>
+                    <h3 className="edu-title">{item.title}</h3>
+                    <p className="edu-school">{item.school}</p>
+                  </div>
+                  <div className="edu-side">
+                    <span className="edu-period">{item.period}</span>
+                    <span className={item.current ? 'edu-status is-current' : 'edu-status'}>{item.status}</span>
+                  </div>
+                </div>
+                <ul className="edu-points">
+                  {item.points.map((p, j) => <li key={j}>{p}</li>)}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
       </div>

@@ -47,6 +47,7 @@ export default function Carousel({
   pauseOnHover = false,
   loop = false,
   round = false,
+  onChange,
 }) {
   const containerPadding = 16;
   const itemWidth = baseWidth - containerPadding * 2;
@@ -139,6 +140,11 @@ export default function Carousel({
     });
   };
 
+  const go = (dir) => {
+    if (isAnimating) return;
+    setPosition(prev => Math.max(0, Math.min(prev + dir, itemsForRender.length - 1)));
+  };
+
   const dragProps = loop ? {} : {
     dragConstraints: {
       left: -trackItemOffset * Math.max(itemsForRender.length - 1, 0),
@@ -151,10 +157,19 @@ export default function Carousel({
     : loop ? (position - 1 + items.length) % items.length
     : Math.min(position, items.length - 1);
 
+  useEffect(() => {
+    if (onChange) onChange(activeIndex);
+  }, [activeIndex, onChange]);
+
   return (
     <div
       ref={containerRef}
       className={`carousel-container ${round ? 'round' : ''}`}
+      tabIndex={0}
+      onKeyDown={e => {
+        if (e.key === 'ArrowLeft') go(-1);
+        if (e.key === 'ArrowRight') go(1);
+      }}
       style={{
         width: `${baseWidth}px`,
         ...(round && { height: `${baseWidth}px`, borderRadius: '50%' }),
@@ -191,6 +206,11 @@ export default function Carousel({
         ))}
       </motion.div>
       <div className={`carousel-indicators-container ${round ? 'round' : ''}`}>
+        {items.length > 1 && (
+          <button className="carousel-arrow" onClick={() => go(-1)} aria-label="Previous slide">
+            <i className="fas fa-chevron-left"></i>
+          </button>
+        )}
         <div className="carousel-indicators">
           {items.map((_, index) => (
             <motion.div
@@ -202,6 +222,11 @@ export default function Carousel({
             />
           ))}
         </div>
+        {items.length > 1 && (
+          <button className="carousel-arrow" onClick={() => go(1)} aria-label="Next slide">
+            <i className="fas fa-chevron-right"></i>
+          </button>
+        )}
       </div>
     </div>
   );
