@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import Threads from './Threads'
+import { useEffect, useState } from 'react'
+import hl from '../utils/hl'
+import BranchedMenu from './BranchedMenu'
+import useResetOnLeave from '../hooks/useResetOnLeave'
 import './Projects.css'
 
 const projects = [
@@ -98,7 +100,7 @@ const projects = [
   },
   {
     number: '07',
-    category: 'AI · 🏆 1st Place',
+    category: 'AI · 1st Place, VIBE 2026',
     title: 'CampusSync',
     brief: 'Smart Campus AI Assistant — won 1st Place at VIBE 2026 Hackathon (Amazon/AWS Academy × UTHM), April 2026.',
     stack: ['AWS Bedrock', 'RAG', 'Amazon Knowledge Base', 'AWS Cloud'],
@@ -113,7 +115,7 @@ const projects = [
   },
   {
     number: '08',
-    category: 'IoT · 🏅 Gold Medal',
+    category: 'IoT · Gold Medal, MGIE 2023',
     title: 'Smart Health Bracelet',
     brief: 'Wearable IoT prototype that detects real-time heart rate with BPM alerts — Malaysian Grand Invention Expo 2023.',
     stack: ['Arduino IDE', 'Pulse Sensor', 'LED Indicators'],
@@ -127,67 +129,113 @@ const projects = [
   },
 ]
 
-function ProjectModal({ project, onClose }) {
-  return (
-    <div className="proj-modal-overlay" onClick={onClose}>
-      <div className="proj-modal" onClick={e => e.stopPropagation()}>
-        <button className="proj-modal-close" onClick={onClose}>
-          <i className="fas fa-times"></i>
-        </button>
-        <span className="proj-modal-category">{project.category}</span>
-        <h3 className="proj-modal-title">{project.title}</h3>
-        <p className="proj-modal-desc">{project.brief}</p>
-        <ul className="proj-modal-highlights">
-          {project.highlights.map((h, i) => <li key={i}>{h}</li>)}
-        </ul>
-        <div className="proj-modal-stack">
-          {project.stack.map(s => <span key={s}>{s}</span>)}
-        </div>
-      </div>
-    </div>
-  )
-}
+const groupsDef = [
+  { label: 'Industry Platforms', titles: ['KEMAS e-Hadir (MyClass)', 'DELIMa 3.0'] },
+  { label: 'Internship Work', titles: ['WorkPro Attendance', 'OneDrive Migration'] },
+  { label: 'Product & Academic', titles: ['Spendly', 'Greenhouse System'] },
+  { label: 'Award-Winning', titles: ['CampusSync', 'Smart Health Bracelet'] },
+]
+const groupOf = {}
+const menuItems = groupsDef.map(g => ({
+  label: g.label,
+  children: projects
+    .filter(p => g.titles.includes(p.title))
+    .map(p => {
+      groupOf[p.number] = g.label
+      return { value: p.number, label: p.title, icon: <span className="proj-menu-num">{p.number}</span> }
+    }),
+}))
 
 export default function Projects() {
-  const [selected, setSelected] = useState(null)
+  const [active, setActive] = useState(null)
+  const [pop, setPop] = useState(false)
+  // Scrolling away resets the section: overview back, every group minimised.
+  const resets = useResetOnLeave('projects', () => { setActive(null); setPop(false) })
+  const project = projects.find(p => p.number === active)
+
+  useEffect(() => {
+    if (!pop) return
+    const onKey = e => { if (e.key === 'Escape') setPop(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [pop])
 
   return (
-    <section id="projects" style={{ position: 'relative' }}>
-      <div style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}>
-        <Threads amplitude={1} distance={0} enableMouseInteraction color={[1, 1, 1]} />
-      </div>
-      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+    <section id="projects">
+      <div className="container">
         <h2 className="section-title">Projects</h2>
-        <p className="proj-hint">Click any card to view details</p>
-      </div>
+        <p className="proj-hint">
+          {projects.length} projects, from nationwide government platforms to award-winning prototypes. Pick one to explore.
+        </p>
 
-      <div className="proj-scroll-outer" style={{ position: 'relative', zIndex: 1 }}>
-        <div className="proj-track">
-          {projects.map((p, i) => (
-            <div
-              key={i}
-              className="proj-card"
-              onClick={() => setSelected(p)}
-            >
-              <div className="proj-card-top">
-                <span className="proj-num">{p.number}</span>
-                <span className="proj-category">{p.category}</span>
+        <div className="proj-layout">
+          <div className="proj-menu">
+            <p className="menu-hint"><i className="fas fa-hand-pointer"></i> Click a category to see its projects</p>
+            <BranchedMenu
+              key={resets}
+              items={menuItems}
+              defaultOpen={resets === 0 ? menuItems.map((_, i) => i) : []}
+              defaultActive="__none"
+              onToggle={(i, isOpen) => {
+                // Folding the group that holds the open project returns to the overview.
+                if (!isOpen && menuItems[i]?.children.some(c => c.value === active)) { setActive(null); setPop(false) }
+              }}
+              onSelect={v => { if (projects.some(p => p.number === v)) { setActive(v); setPop(true) } }}
+              color="#f5f5f5"
+              accentColor="#f5f5f5"
+              lineColor="#52525b"
+              width={290}
+              rowHeight={40}
+              indent={30}
+              trunk={6}
+              radius={0}
+              lineWidth={1}
+              fontSize={14}
+              drawDuration={500}
+              foldDuration={300}
+            />
+          </div>
+
+          <div className={`proj-pop-backdrop${pop ? ' open' : ''}`} onClick={() => setPop(false)} />
+          {project ? (
+            <article className={`proj-detail${pop ? ' pop-open' : ''}`} key={project.number}>
+              <button className="proj-pop-close" aria-label="Close" onClick={() => setPop(false)}>✕</button>
+              <div className="proj-detail-top">
+              <span className="proj-detail-num">{project.number}</span>
+              <span className="proj-detail-group">{groupOf[project.number]}</span>
               </div>
-              <h3 className="proj-title">{p.title}</h3>
-              <p className="proj-brief">{p.brief}</p>
-              <div className="proj-stack">
-                {p.stack.map(s => <span key={s}>{s}</span>)}
+              <span className="proj-detail-cat">{project.category}</span>
+              <h3 className="proj-detail-title">{project.title}</h3>
+              <p className="proj-detail-brief">{hl(project.brief)}</p>
+              <ul className="proj-detail-points">
+              {project.highlights.map((h, i) => <li key={i}>{hl(h)}</li>)}
+              </ul>
+              <div className="proj-detail-stack">
+              {project.stack.map(t => <span key={t}>{t}</span>)}
               </div>
-              <div className="proj-card-footer">
-                <span className="proj-view">View Details <i className="fas fa-arrow-right"></i></span>
-              </div>
-              <div className="proj-accent-bar" style={{ background: p.accent }} />
+            </article>
+          ) : (
+            <div className="proj-overview">
+              <span className="proj-overview-eyebrow">Overview</span>
+              <h3 className="proj-overview-title">Systems built for real users, at national scale.</h3>
+              <p className="proj-overview-text">
+                My work spans two nationwide government platforms delivered at Mechanikos, internal
+                tools from my internships, full products from idea to release, and award-winning
+                prototypes. Each one was taken from requirements through build, testing and handover.
+              </p>
+              <ul className="proj-overview-groups">
+                {groupsDef.map(g => (
+                  <li key={g.label}>
+                    <strong>{g.label}</strong>
+                    <span>{g.titles.join(' · ')}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="proj-overview-hint">Open a group on the left and pick a project to see the details.</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
-
-      {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
     </section>
   )
 }

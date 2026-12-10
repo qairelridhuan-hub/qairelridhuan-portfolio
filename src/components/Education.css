@@ -105,3 +105,19 @@
   .edu-head { flex-direction: column; gap: 8px; }
   .edu-side { flex-direction: row; align-items: center; gap: 10px; }
 }
+
+.edu-intro { text-align: center; color: var(--muted-foreground); max-width: 560px; margin: -8px auto 44px; line-height: 1.7; }
+.edu-highlights { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.edu-highlights span {
+  font-size: .72rem; font-weight: 600; color: #e5e5e5;
+  border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03);
+  border-radius: 999px; padding: 4px 11px;
+}
+.edu-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+.edu-links a {
+  font-size: .78rem; font-weight: 600; color: #cfcfcf; text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 1px;
+  transition: color .2s, border-color .2s;
+}
+.edu-links a i { font-size: .62rem; margin-left: 4px; opacity: .7; }
+.edu-links a:hover { color: #fff; border-color: #fff; }

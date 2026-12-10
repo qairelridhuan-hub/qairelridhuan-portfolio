@@ -25,11 +25,11 @@ export default function App() {
       <Navbar />
       <Hero />
       <About />
-      <Skills />
-      <Education />
       <Experience />
       <Projects />
+      <Skills />
       <Achievements />
+      <Education />
       <Services />
       <Contact />
       <Footer />

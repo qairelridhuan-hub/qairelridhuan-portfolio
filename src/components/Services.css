@@ -191,3 +191,20 @@
   .svc-heading { font-size: 1.8rem; }
   .svc-card-inner { padding: 24px 20px; }
 }
+
+/* Phone: compact card stack */
+@media (max-width: 600px) {
+  .svc-right-col { padding: 20px 0 60px; min-height: 300px; overflow: hidden; }
+  .svc-card-inner { padding: 18px 16px; }
+  .svc-card-num { font-size: .65rem; }
+  .svc-card-title { font-size: 1.05rem; margin-bottom: 6px; }
+  .svc-card-desc { font-size: .78rem; line-height: 1.55; }
+  .svc-tags { gap: 5px; }
+  .svc-tag { font-size: .62rem; padding: 3px 8px; }
+}
+
+/* Tablet/phone: the list already shows every service, so drop the animated stack */
+@media (max-width: 900px) {
+  .svc-right-col { display: none !important; }
+  .svc-layout { gap: 0; }
+}

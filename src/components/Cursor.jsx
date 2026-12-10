@@ -14,6 +14,7 @@ export default function Cursor() {
       if (dotRef.current) {
         dotRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
       }
+      if (!raf.current) raf.current = requestAnimationFrame(loop)
     }
 
     const loop = () => {
@@ -22,11 +23,11 @@ export default function Cursor() {
       if (glowRef.current) {
         glowRef.current.style.transform = `translate(${glow.current.x}px, ${glow.current.y}px)`
       }
-      raf.current = requestAnimationFrame(loop)
+      const settled = Math.abs(pos.current.x - glow.current.x) < 0.3 && Math.abs(pos.current.y - glow.current.y) < 0.3
+      raf.current = settled ? null : requestAnimationFrame(loop)
     }
 
-    window.addEventListener('mousemove', onMove)
-    raf.current = requestAnimationFrame(loop)
+    window.addEventListener('mousemove', onMove, { passive: true })
 
     return () => {
       window.removeEventListener('mousemove', onMove)

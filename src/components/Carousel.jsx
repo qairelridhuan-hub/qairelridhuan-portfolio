@@ -49,6 +49,16 @@ export default function Carousel({
   round = false,
   onChange,
 }) {
+  const outerRef = useRef(null);
+  const [available, setAvailable] = useState(baseWidth);
+  useEffect(() => {
+    const el = outerRef.current?.parentElement;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(([entry]) => setAvailable(Math.floor(entry.contentRect.width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  baseWidth = Math.max(260, Math.min(baseWidth, available || baseWidth));
   const containerPadding = 16;
   const itemWidth = baseWidth - containerPadding * 2;
   const trackItemOffset = itemWidth + GAP;
@@ -162,6 +172,7 @@ export default function Carousel({
   }, [activeIndex, onChange]);
 
   return (
+    <div ref={outerRef} style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
     <div
       ref={containerRef}
       className={`carousel-container ${round ? 'round' : ''}`}
@@ -228,6 +239,7 @@ export default function Carousel({
           </button>
         )}
       </div>
+    </div>
     </div>
   );
 }

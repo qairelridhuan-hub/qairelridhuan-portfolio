@@ -211,3 +211,50 @@
   .exp-node-dot { margin-top: 4px; }
   .exp-head-text h3 { font-size: 1.02rem; }
 }
+@media (max-width: 400px) {
+  .exp-card { padding: 18px 16px; margin-left: 4px; }
+  .exp-head { gap: 12px; }
+  .exp-logo { width: 40px; height: 40px; }
+}
+
+/* ── Recruiter-focused additions ── */
+.exp-intro {
+  text-align: center; max-width: 620px; margin: -8px auto 18px;
+  color: var(--muted-foreground); line-height: 1.7; font-size: 1rem;
+}
+.exp-intro strong { color: #fff; font-weight: 600; }
+.exp-at-a-glance {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  margin: 0 auto 56px;
+}
+.exp-at-a-glance span {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .78rem; color: #d4d4d4;
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 999px;
+  padding: 6px 14px; background: rgba(255,255,255,0.03);
+}
+.exp-at-a-glance i { font-size: .75rem; opacity: .7; }
+
+.exp-impact {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 0;
+  margin: 4px 0 18px; padding: 12px 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.exp-impact li {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 0 18px; border-left: 1px solid rgba(255,255,255,0.08);
+}
+.exp-impact li:first-child { padding-left: 0; border-left: 0; }
+.exp-impact strong { color: #fff; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+.exp-impact span { color: #8a8a8a; font-size: .72rem; }
+.exp-points strong { color: #f0f0f0; font-weight: 600; }
+
+@media (max-width: 600px) {
+  .exp-impact { flex-direction: column; gap: 10px; }
+  .exp-impact li { padding: 0; border-left: 0; }
+}
+.exp-logo img[src*="mechanikos"] { object-fit: cover; padding: 0; background: #000; }
+.exp-company-link { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25); transition: border-color .2s, color .2s; }
+.exp-company-link i { font-size: .65em; margin-left: 3px; opacity: .7; }
+.exp-company-link:hover { color: #fff; border-color: #fff; }

@@ -74,7 +74,7 @@
 .carousel-icon {
   height: 18px;
   width: 18px;
-  color: var(--accent);
+  color: #e5e5e5;
 }
 
 .carousel-item-content {
@@ -116,7 +116,7 @@
 }
 
 .carousel-indicator.active {
-  background-color: var(--accent);
+  background-color: #e5e5e5;
 }
 
 .carousel-indicator.inactive {
