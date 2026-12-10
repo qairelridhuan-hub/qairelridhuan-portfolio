@@ -98,7 +98,7 @@ export default function Navbar() {
     setActive(id)
     const el = document.getElementById(id || 'hero')
     if (window.__lenis) window.__lenis.scrollTo(el ?? 0, { duration: 0.9 })
-    else el?.scrollIntoView({ behavior: 'smooth' })
+    else el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 
   const label = id => id.charAt(0).toUpperCase() + id.slice(1)

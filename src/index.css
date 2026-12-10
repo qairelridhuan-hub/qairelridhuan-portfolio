@@ -105,3 +105,17 @@ mark.num {
   box-shadow: inset 0 -0.42em 0 rgba(255, 255, 255, 0.14);
   border-radius: 2px;
 }
+
+/* ── Reduced motion ──────────────────────────────────────────
+   Respect the OS "reduce motion" setting: no animated backgrounds,
+   no cursor trail, and near-instant transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-bg, .aurora-bg, .cursor-dot, .cursor-glow { display: none !important; }
+  .scroll-reveal, .fade-in { opacity: 1 !important; transform: none !important; }
+}
