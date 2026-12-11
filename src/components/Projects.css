@@ -457,3 +457,12 @@
   color: #7a7a7a; margin-bottom: 14px; padding-left: 2px;
 }
 .menu-hint i { font-size: .75rem; opacity: .8; }
+
+/* Phones: tighter menus and overview so expanded lists stay compact */
+@media (max-width: 600px) {
+  .menu-hint { font-size: .58rem; margin-bottom: .4rem; }
+  .proj-overview h3 { font-size: 1rem !important; }
+  .proj-overview p { font-size: .72rem !important; line-height: 1.5 !important; }
+  .proj-overview li, .proj-overview dt, .proj-overview dd { font-size: .68rem !important; }
+  .branched-menu img, .branched-menu svg:not(.branched-menu__lines) { transform: scale(.75); }
+}

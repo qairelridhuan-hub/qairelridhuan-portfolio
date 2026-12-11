@@ -102,6 +102,13 @@ const menuItems = groups.map(g => ({
 export default function Skills() {
   const [active, setActive] = useState(null)
   const [pop, setPop] = useState(false)
+  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 600px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 600px)')
+    const on = e => setPhone(e.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   // Scrolling away resets the section: overview back, every group minimised.
   const resets = useResetOnLeave('skills', () => { setActive(null); setPop(false) })
   const skill = all.find(s => s.value === active)
@@ -137,13 +144,13 @@ export default function Skills() {
               color="#f5f5f5"
               accentColor="#f5f5f5"
               lineColor="#3f3f46"
-              width={280}
-              rowHeight={36}
-              indent={40}
+              width={phone ? 200 : 280}
+              rowHeight={phone ? 24 : 36}
+              indent={phone ? 20 : 40}
               trunk={14}
               radius={10}
               lineWidth={1.5}
-              fontSize={14}
+              fontSize={phone ? 11 : 14}
               drawDuration={400}
               foldDuration={300}
             />

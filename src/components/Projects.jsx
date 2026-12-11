@@ -149,6 +149,13 @@ const menuItems = groupsDef.map(g => ({
 export default function Projects() {
   const [active, setActive] = useState(null)
   const [pop, setPop] = useState(false)
+  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 600px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 600px)')
+    const on = e => setPhone(e.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   // Scrolling away resets the section: overview back, every group minimised.
   const resets = useResetOnLeave('projects', () => { setActive(null); setPop(false) })
   const project = projects.find(p => p.number === active)
@@ -184,13 +191,13 @@ export default function Projects() {
               color="#f5f5f5"
               accentColor="#f5f5f5"
               lineColor="#52525b"
-              width={290}
-              rowHeight={40}
-              indent={30}
+              width={phone ? 210 : 290}
+              rowHeight={phone ? 26 : 40}
+              indent={phone ? 18 : 30}
               trunk={6}
               radius={0}
               lineWidth={1}
-              fontSize={14}
+              fontSize={phone ? 11 : 14}
               drawDuration={500}
               foldDuration={300}
             />

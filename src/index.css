@@ -119,3 +119,8 @@ mark.num {
   .hero-bg, .aurora-bg, .cursor-dot, .cursor-glow { display: none !important; }
   .scroll-reveal, .fade-in { opacity: 1 !important; transform: none !important; }
 }
+
+/* Phones: scale the whole portfolio down so content feels lighter */
+@media (max-width: 600px) {
+  #root { zoom: 0.7; }
+}
