@@ -174,7 +174,7 @@ export default function Projects() {
             <BranchedMenu
               key={resets}
               items={menuItems}
-              defaultOpen={resets === 0 ? menuItems.map((_, i) => i) : []}
+              defaultOpen={[]}
               defaultActive="__none"
               onToggle={(i, isOpen) => {
                 // Folding the group that holds the open project returns to the overview.

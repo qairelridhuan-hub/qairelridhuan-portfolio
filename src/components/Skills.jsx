@@ -127,7 +127,7 @@ export default function Skills() {
             <BranchedMenu
               key={resets}
               items={menuItems}
-              defaultOpen={resets === 0 ? menuItems.map((_, i) => i) : []}
+              defaultOpen={[]}
               defaultActive="__none"
               onToggle={(i, isOpen) => {
                 // Folding the group that holds the open skill returns to the overview.
