@@ -122,5 +122,5 @@ mark.num {
 
 /* Phones: scale the whole portfolio down so content feels lighter */
 @media (max-width: 600px) {
-  #root { zoom: 0.7; }
+  #root { zoom: 0.75; }
 }
